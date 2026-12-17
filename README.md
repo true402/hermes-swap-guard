@@ -28,7 +28,7 @@ Before a tool call that buys a token, the guard asks [true402](https://true402.d
 - Skips majors and stablecoins, reuses a verdict for 10 minutes, and checks up to 5 distinct tokens per call — more is held for approval.
 - Answers inside Hermes' 30-second `pre_tool_call` limit (a slower hook would block the tool): all checks of one call run in parallel within 26 s.
 
-Command parsing fails closed: a token is checked on the default chain and on every chain the command names, and anything ambiguous — a `#`, `$'…'`, unbalanced quotes — means every address is checked. A plain-English order that names no address (`"buy $20 of PEPE"`), or a token passed through a shell variable, cannot be checked.
+Command parsing fails closed: a token is checked on the default chain and on every chain the command names, and anything ambiguous — a `#`, `$'…'`, unbalanced quotes — means every address is checked. In structured parameters every output token is read, nested routes included, and a token on a network the guard does not recognise (or a test network) counts as "could not be checked". A plain-English order that names no address (`"buy $20 of PEPE"`), or a token passed through a shell variable, cannot be checked.
 
 Under unattended runs (cron, the messaging gateway) an approval request fails closed, as Hermes' approval gate always does: nothing is auto-approved.
 
@@ -50,8 +50,8 @@ Under `plugins.entries.true402-swap-guard.settings`:
 | `on_caution` | `allow` | `ask` = send a *caution* verdict to the approval gate |
 | `on_unchecked` | `allow` | `ask` or `block` when a token could not be checked |
 | `allow_tokens` | `[]` | Token addresses never checked |
-| `max_amount_usd` | `0.02` | Never pay more than this for one check |
-| `max_paid_checks_per_day` | `50` | Paid checks per UTC day; after that only free checks run |
+| `max_amount_usd` | `0.02` | Never pay more than this for one check; `0` = never pay |
+| `max_paid_checks_per_day` | `50` | Paid checks per UTC day; after that only free checks run; `0` = never pay |
 
 ## Disclosure
 
