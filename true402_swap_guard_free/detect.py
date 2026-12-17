@@ -23,6 +23,8 @@ from typing import Any, Optional
 CHAINS = ("base", "ethereum", "bsc", "solana")
 EVM_CHAINS = ("base", "ethereum", "bsc")
 UNSUPPORTED = "unsupported"
+# The `token` of the target that stands for parameters the walk did not reach.
+UNREAD = "unread parameters"
 
 
 @dataclass(frozen=True)
@@ -42,13 +44,32 @@ TRADE_VERB = re.compile(
     r"\b(swap|swaps|buy|buys|trade|snipe|ape|purchase|enter|market-buy|limit-buy)\b|tradr-enter|--token-out|--output-mint|--buy-token",
     re.I,
 )
+# The same verbs inside a snake_case command (`jupiter_swap 0x…`). Lower case only: an environment
+# variable such as SWAP_ROUTER=0x… is not an order.
+SNAKE_VERB = re.compile(r"(?<![a-zA-Z0-9])(swap|swaps|buy|buys|trade|snipe|ape|purchase)(?![a-zA-Z0-9])")
 TRADE_TOOL = re.compile(r"(swap|buy|trade|snipe|purchase|order)", re.I)
 
-OUT_KEYS = ["tokenout", "token_out", "outputmint", "output_mint", "outputtoken", "output_token", "totoken", "to_token",
-            "buytoken", "buy_token", "tokentobuy", "mintout", "outmint", "to"]
-TOKEN_KEYS = ["token", "tokenaddress", "token_address", "mint", "ca", "contract", "contractaddress", "contract_address",
-              "address", "asset"]
-PARTY_KEYS = re.compile(r"recipient|receiver|wallet|owner|sender|spender|from_address|payer|beneficiary|account|user", re.I)
+# Parameter names, compared lower-cased with separators removed (`token_out` = `tokenOut`).
+# The token being RECEIVED.
+OUT_KEYS = {"tokenout", "tokensout", "outputmint", "outputtoken", "outputtokens", "totoken", "buytoken", "tokentobuy", "mintout", "outmint"}
+# A token, with no direction (single-token buy tools).
+TOKEN_KEYS = {"token", "tokenaddress", "mint"}
+# Often the token, but also used for other contracts: read only when no key above names one to check.
+CONTRACT_KEYS = {"ca", "contract", "contractaddress", "asset"}
+# The token being SOLD or spent: never a target (blocking the exit from a rug would trap its holder).
+IN_FIELD = re.compile(
+    r"^(from|in|input|sell|src|source|spend|pay|payment)(token|tokens|mint|asset|currency|coin)$"
+    r"|^(token|tokens|mint|asset|currency|coin)(in|from|tosell)$|^(inmint|from|in|sell|src|source|spend)$")
+# Parameter names whose address is a PERSON, never the token.
+PARTY_KEYS = re.compile(r"recipient|receiver|wallet|owner|sender|spender|fromaddress|payer|beneficiary|account|user")
+# Contracts a trade goes THROUGH. Like a party, an address under one is not the token.
+VENUE_KEYS = re.compile(r"pool|pair|router|factory|hook")
+CHAIN_KEYS = ("chain", "network", "chainid", "cluster")
+SIDE_KEYS = ("side", "action", "direction", "type")
+
+# Bounds of the walk through nested parameters: a hostile payload cannot make it expensive.
+MAX_DEPTH = 16
+MAX_NODES = 20_000
 
 IN_FLAGS = ["token-in", "input-mint", "from-token", "sell-token", "from", "in"]
 OUT_FLAGS = ["token-out", "output-mint", "to-token", "buy-token", "mint", "token", "ca"]
@@ -71,19 +92,60 @@ SKIP = {
 }
 
 CHAIN_NAMES = {
-    "base": "base", "8453": "base", "eip155:8453": "base",
-    "ethereum": "ethereum", "eth": "ethereum", "mainnet": "ethereum", "1": "ethereum", "eip155:1": "ethereum",
-    "bsc": "bsc", "bnb": "bsc", "binance": "bsc", "56": "bsc", "eip155:56": "bsc",
-    "solana": "solana", "sol": "solana",
+    "base": "base", "8453": "base",
+    "ethereum": "ethereum", "eth": "ethereum", "homestead": "ethereum", "1": "ethereum",
+    "bsc": "bsc", "bnb": "bsc", "binance": "bsc", "bnbchain": "bsc", "bnbsmartchain": "bsc", "binancesmartchain": "bsc",
+    "smartchain": "bsc", "56": "bsc",
+    "solana": "solana", "sol": "solana", "solana:5eykt4usfv8p8njdtrepy1vzqkqzkvdp": "solana",
 }
+# Test networks by name or chain id. One of these anywhere overrides a mainnet name beside it.
+TESTNET = re.compile(r"test|dev|local|sepolia|goerli|holesky|hoodi|chapel")
+TESTNET_IDS = {"84532", "11155111", "17000", "560048", "97"}
+# A bare "mainnet" names Ethereum for a 0x address and Solana for a mint (see _target).
+MAINNET = "mainnet"
 
 _SEGMENTS = re.compile(r";|&&?|\|\|?|\n")
+
+
+def _norm(k: Any) -> str:
+    return re.sub(r"[^a-z0-9]", "", str(k).lower())
+
+
+def _chain_key(v: Any) -> str:
+    """One spelling per chain value: no case, no separators, hex ids in decimal, no `eip155:`."""
+    if isinstance(v, float) and v.is_integer():
+        v = int(v)
+    s = re.sub(r"^eip155:", "", re.sub(r"[\s_-]+", "", str(v).lower()))
+    return str(int(s, 16)) if re.fullmatch(r"0x[0-9a-f]{1,12}", s) else s
 
 
 def _read_chain(v: Any) -> Optional[str]:
     if v is None or v == "":
         return None
-    return CHAIN_NAMES.get(str(v).lower().strip(), UNSUPPORTED)
+    s = _chain_key(v)
+    if s == "mainnet":
+        return MAINNET
+    if s == "mainnetbeta":
+        return "solana"
+    return CHAIN_NAMES.get(re.sub(r":?mainnet(beta)?$", "", s), UNSUPPORTED)
+
+
+def _chain_of(o: dict) -> Optional[str]:
+    """The chain an object names: a test network wins, then the first value more precise than "mainnet"."""
+    by_key = {_norm(k): v for k, v in o.items()}
+    values = []
+    for k in CHAIN_KEYS:
+        v = by_key.get(k)
+        if isinstance(v, (list, tuple)):
+            v = v[0] if len(v) == 1 and not isinstance(v[0], (list, tuple)) else "several"
+        if isinstance(v, dict):  # a chain object: {"id": 8453, "name": "Base"}
+            v = next((v[n] for n in ("id", "chainId", "name") if v.get(n) is not None), None)
+        if _read_chain(v) is not None:
+            values.append(v)
+    if any(TESTNET.search(_chain_key(v)) or _chain_key(v) in TESTNET_IDS for v in values):
+        return UNSUPPORTED
+    reads = [_read_chain(v) for v in values]
+    return next((c for c in reads if c != MAINNET), reads[0] if reads else None)
 
 
 def _skip(token: str) -> bool:
@@ -99,6 +161,12 @@ def _flags(seg: str, names: list[str]) -> list[str]:
     for n in names:
         out += [m.group(1) for m in re.finditer(rf"--{re.escape(n)}(?:=|\s+)['\"]?([^\s'\"]+)", seg, re.I)]
     return out
+
+
+def _chain_flags(cmd: str) -> list[Optional[str]]:
+    """Chain flag values, quoted names with spaces included ("Base Mainnet")."""
+    pat = r"""--(?:chain|network|chain-?id|cluster)(?:=|\s+)(?:"([^"\n]*)"|'([^'\n]*)'|['"]?([^\s'"]+))"""
+    return [_read_chain(next(g for g in m.groups() if g is not None)) for m in re.finditer(pat, cmd, re.I)]
 
 
 def _command_of(params: dict) -> Optional[str]:
@@ -138,15 +206,15 @@ def _awal_sold(seg: str) -> Optional[str]:
 
 
 def _from_command(cmd: str, default_chain: str) -> list[TradeTarget]:
-    if not TRADE_VERB.search(cmd):
+    if not TRADE_VERB.search(cmd) and not SNAKE_VERB.search(cmd):
         return []
 
-    named = [_read_chain(v) for v in _flags(cmd, ["chain", "network"])]
-    supported = [c for c in dict.fromkeys(named) if c is not None and c != UNSUPPORTED]
+    named = _chain_flags(cmd)
     unsupported_named = UNSUPPORTED in named
     # The default chain is ALWAYS checked: a chain flag (perhaps inside a comment) can add chains but
     # never remove the one the token most likely lives on. Named chains first.
-    evm_chains = list(dict.fromkeys([c for c in supported if c != "solana"] + [default_chain]))
+    evm_named = ["ethereum" if c == MAINNET else c for c in named]
+    evm_chains = list(dict.fromkeys([c for c in evm_named if c in EVM_CHAINS] + [default_chain]))
 
     unambiguous = not re.search(r"#|\$'", cmd) and cmd.count('"') % 2 == 0 and cmd.count("'") % 2 == 0
     sold_any = {v.lower() for v in _flags(cmd, IN_FLAGS)}
@@ -187,58 +255,186 @@ def _from_command(cmd: str, default_chain: str) -> list[TradeTarget]:
     if unsupported_named:
         out += [mark(TradeTarget(UNSUPPORTED, a)) for a in evm]
 
-    words = list(dict.fromkeys(re.sub(r"^[^=]*=", "", w).replace("'", "").replace('"', "")
-                               for w in re.split(r"[\s;|&`()]+", cmd)))
-    if "solana" in supported:
-        out += [mark(TradeTarget("solana", w)) for w in words if SOLANA_MINT.match(w) and keep(w)]
-    elif not supported:
-        out += [mark(TradeTarget("solana", v)) for v in _flags(cmd, OUT_FLAGS)
-                if SOLANA_MINT.match(v) and not _is_evm(v) and keep(v)]
+    def push_mint(token: str) -> None:
+        out.append(mark(TradeTarget("solana", token)))
+        if unsupported_named:
+            out.append(mark(TradeTarget(UNSUPPORTED, token)))
+
+    # A mint a buy flag names is checked unless every chain named is an EVM one we know.
+    chains = [c for c in named if c is not None]
+    only_evm = bool(chains) and all(c in EVM_CHAINS for c in chains)
+    for v in [] if only_evm else _flags(cmd, OUT_FLAGS):
+        if SOLANA_MINT.match(v) and keep(v):
+            push_mint(v)
+    # A bare mint is trusted when Solana is named, or when the chain is unclear ("mainnet", a name we do
+    # not know) and no 0x address could be the token instead.
+    solana_named, mainnet_named = "solana" in named, MAINNET in named
+    if solana_named or ((mainnet_named or unsupported_named) and not EVM_ADDRESS.search(cmd)):
+        words = dict.fromkeys(re.sub(r"^[^=]*=", "", w).replace("'", "").replace('"', "")
+                              for w in re.split(r"[\s;|&`()]+", cmd))
+        for w in words:
+            if not SOLANA_MINT.match(w) or not keep(w):
+                continue
+            if solana_named or mainnet_named:
+                push_mint(w)
+            else:
+                out.append(mark(TradeTarget(UNSUPPORTED, w)))
     return out
 
 
-def _flatten(params: dict) -> dict:
-    """Top-level and one nested level of params, keys normalised; party-like keys dropped."""
-    m: dict = {}
+class _Order:
+    """One order: what it sells. An object inside it belongs to it; a sibling object is another order."""
 
-    def add(k: str, v: Any) -> None:
-        n = re.sub(r"^_+", "", k.lower().replace("-", "_"))
-        if PARTY_KEYS.search(n):
-            return
-        m.setdefault(n, v)
-        m.setdefault(n.replace("_", ""), v)
+    def __init__(self, parent: Optional["_Order"] = None):
+        self.sold: set[str] = set()
+        self.parent = parent
 
-    for k, v in params.items():
-        if isinstance(v, dict):
-            for k2, v2 in v.items():
-                add(str(k2), v2)
-        else:
-            add(str(k), v)
-    return m
+    def sells(self, token: str) -> bool:
+        o: Optional[_Order] = self
+        while o:
+            if token.lower() in o.sold:
+                return True
+            o = o.parent
+        return False
+
+
+@dataclass(frozen=True)
+class _Candidate:
+    token: str
+    chain: Optional[str]
+    order: _Order
+
+
+@dataclass(frozen=True)
+class _Context:
+    """What the keys above a value say about it."""
+    order: _Order
+    role: str = "none"  # none | in | out | to | token | other
+    chain: Optional[str] = None
+    selling: bool = False
+
+
+def _role_of(key: str, parent: str) -> str:
+    if key in OUT_KEYS:
+        return "out"
+    if parent == "in" or IN_FIELD.search(key):
+        return "in"
+    if parent == "other" or PARTY_KEYS.search(key) or VENUE_KEYS.search(key):
+        return "other"
+    if key == "to":
+        return "to"
+    return "token" if key in TOKEN_KEYS else "none"
 
 
 def _from_params(params: dict, default_chain: str) -> list[TradeTarget]:
-    flat = _flatten(params)
-    raw_chain = next((flat[k] for k in ("chain", "network", "chainid", "chain_id") if flat.get(k) is not None), None)
-    chain = _read_chain(raw_chain)
-    for keys in (OUT_KEYS, TOKEN_KEYS):
-        for k in keys:
-            v = flat.get(k)
-            if isinstance(v, str):
-                t = _target(v, chain, default_chain)
-                if t:
-                    return t
-    return []
+    """Structured parameters, nested objects and arrays included. Every token named as RECEIVED is a
+    target; a token the same order SELLS never is; one sold by another order is asked about. Less explicit keys count only when nothing more explicit
+    does, so a router in `to` cannot hide the token and a pool address is not taken for one."""
+    out: list[_Candidate] = []
+    token: list[_Candidate] = []
+    contract: list[_Candidate] = []
+    address: list[_Candidate] = []
+    to: list[_Candidate] = []
+    sold_anywhere: set[str] = set()
+    chains: dict[str, None] = {}
+    unread = False
+
+    def sell(v: str, order: _Order) -> None:
+        order.sold.add(v.lower())
+        sold_anywhere.add(v.lower())
+
+    def leaf(key: str, raw: str, ctx: _Context) -> None:
+        v = raw.strip()
+        if not _is_evm(v) and not SOLANA_MINT.match(v):
+            return
+        c = _Candidate(v, ctx.chain, ctx.order)
+        named = key in TOKEN_KEYS
+        generic = key in CONTRACT_KEYS or key == "address"
+        if key in OUT_KEYS:
+            out.append(c)
+        elif IN_FIELD.search(key) or ((named or generic) and ctx.role == "in"):
+            sell(v, ctx.order)
+        elif ctx.role == "in":
+            return
+        elif (named and ctx.role == "to") or ((named or generic) and ctx.role == "out"):
+            out.append(c)
+        elif (named or generic) and ctx.selling:
+            # `side: sell` beside a token with no direction: it is the one being sold.
+            sell(v, ctx.order)
+        elif named or (generic and ctx.role == "token"):
+            token.append(c)
+        elif ctx.role == "other":  # a person's or a pool's address
+            return
+        elif key == "to" or (generic and ctx.role == "to"):
+            to.append(c)
+        elif key == "address":
+            address.append(c)
+        elif generic:
+            contract.append(c)
+
+    # Breadth first, so the parameters nearest the top are read before the node limit is reached.
+    queue: list[tuple[str, Any, int, _Context]] = [("", params, 0, _Context(_Order()))]
+
+    def add(key: str, value: Any, depth: int, ctx: _Context) -> None:
+        nonlocal unread
+        if len(queue) < MAX_NODES and depth <= MAX_DEPTH:
+            queue.append((key, value, depth, ctx))
+        elif isinstance(value, (dict, list, tuple)) or (isinstance(value, str) and value):
+            unread = True
+
+    for key, value, depth, ctx in queue:  # grows while it is read
+        if isinstance(value, str):
+            leaf(key, value, ctx)
+        elif isinstance(value, (list, tuple)):
+            # `path: [sold, …, bought]`: only its last token is received.
+            if key == "path" and len(value) > 1 and all(isinstance(x, str) for x in value):
+                add("tokenout", value[-1], depth + 1, ctx)
+            else:
+                for x in value:
+                    add(key, x, depth + 1, ctx)
+        elif isinstance(value, dict):
+            own = _chain_of(value)
+            if own:
+                chains[own] = None
+            entries = [(_norm(k), v) for k, v in value.items()]
+            selling = ctx.selling or any(k in SIDE_KEYS and isinstance(v, str) and v.strip().lower() == "sell" for k, v in entries)
+            role = _role_of(key, ctx.role)
+            # `tokenIn: { address }` describes this order's own sale, so it is not an order of its own.
+            child = _Context(ctx.order if role == "in" else _Order(ctx.order), role, own or ctx.chain, selling)
+            for k, v in entries:
+                if k in CHAIN_KEYS or (isinstance(v, str) and PARTY_KEYS.search(k)):
+                    continue
+                add(k, v, depth + 1, child)
+
+    def targets(cs: list[_Candidate], maybe_sold: bool = False) -> list[TradeTarget]:
+        # No chain on the way down to the token: use the ones named elsewhere in the call.
+        return [TradeTarget(t.chain, t.token, maybe_sold or (cs is not out and c.token.lower() in sold_anywhere)) for c in cs
+                for ch in ([c.chain] if c.chain or not chains else list(chains))
+                for t in _target(c.token, ch, default_chain)]
+
+    def unsold(cs: list[_Candidate]) -> list[_Candidate]:
+        return [c for c in cs if not c.order.sells(c.token)]
+
+    rest = [TradeTarget(UNSUPPORTED, UNREAD)] if unread else []
+
+    if out:
+        # A token with no direction beside an explicit bought one may be the one being sold: a danger
+        # verdict then asks instead of blocking.
+        bought = {c.token.lower() for c in out}
+        return targets(out) + targets([c for c in unsold(token) if c.token.lower() not in bought], True) + rest
+    for cs in (token, contract):
+        t = targets(unsold(cs))
+        if t:
+            return t + rest
+    return targets(unsold(address)) + ([] if token or contract else targets(to)) + rest
 
 
-def _target(raw: str, chain: Optional[str], default_chain: str) -> list[TradeTarget]:
-    v = raw.strip()
+def _target(v: str, chain: Optional[str], default_chain: str) -> list[TradeTarget]:
     if _skip(v):
         return []
     if _is_evm(v):
-        c = UNSUPPORTED if chain == UNSUPPORTED else (chain if chain and chain != "solana" else default_chain)
-        return [TradeTarget(c, v)]
-    # A Solana mint only where a key names a token AND nothing says it is an EVM chain.
-    if SOLANA_MINT.match(v) and chain in (None, "solana"):
-        return [TradeTarget("solana", v)]
-    return []
+        return [TradeTarget("ethereum" if chain == MAINNET else chain if chain and chain != "solana" else default_chain, v)]
+    # A mint on a chain we do not recognise is reported, never dropped; only an EVM chain rules it out.
+    if chain == UNSUPPORTED:
+        return [TradeTarget(chain, v)]
+    return [TradeTarget("solana", v)] if chain in (None, "solana", MAINNET) else []

@@ -184,6 +184,9 @@ def create_checker(cfg: CheckConfig, store, now: Callable[[], float] = time.time
         body = free(path, t.token, FREE_FIRST_TIMEOUT_S if cfg.payer_private_key else FREE_TIMEOUT_S)
         if body is not None:
             return to_verdict(t, body)
+        if not (cfg.max_amount_usd > 0 and cfg.max_paid_checks_per_day > 0):
+            raise RuntimeError("the free daily checks are used up, and paid checks are turned off "
+                               "(max_amount_usd or max_paid_checks_per_day is 0)")
         if not cfg.payer_private_key:
             raise FreeChecksUsedUp(
                 "true402 swap guard: today's free checks are used up (they reset at 00:00 UTC), so tokens are not being "

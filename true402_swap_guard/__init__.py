@@ -28,6 +28,10 @@ def read_config(raw) -> tuple:
     def num(v, default):
         return v if isinstance(v, (int, float)) and not isinstance(v, bool) and v > 0 else default
 
+    def limit(v, default):
+        # A limit of 0 is an answer ("never pay"), not a missing value.
+        return 0 if v == 0 and not isinstance(v, bool) else num(v, default)
+
     guard = GuardConfig(
         default_chain=pick(c.get("default_chain"), ("base", "ethereum", "bsc"), "base"),
         on_caution=pick(c.get("on_caution"), ("allow", "ask"), "allow"),
@@ -35,8 +39,8 @@ def read_config(raw) -> tuple:
         allow_tokens=[x for x in c.get("allow_tokens", []) if isinstance(x, str)] if isinstance(c.get("allow_tokens"), list) else [],
     )
     check = CheckConfig(
-        max_amount_usd=float(num(c.get("max_amount_usd"), DEFAULT_MAX_PER_CHECK_USD)),
-        max_paid_checks_per_day=int(num(c.get("max_paid_checks_per_day"), DEFAULT_MAX_PAID_CHECKS_PER_DAY)),
+        max_amount_usd=float(limit(c.get("max_amount_usd"), DEFAULT_MAX_PER_CHECK_USD)),
+        max_paid_checks_per_day=int(limit(c.get("max_paid_checks_per_day"), DEFAULT_MAX_PAID_CHECKS_PER_DAY)),
     )
     return guard, check
 

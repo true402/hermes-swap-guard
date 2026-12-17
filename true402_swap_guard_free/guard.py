@@ -12,7 +12,7 @@ from concurrent.futures import ThreadPoolExecutor, wait
 from dataclasses import dataclass, field
 from typing import Callable, Optional
 
-from .detect import UNSUPPORTED, TradeTarget, detect_trade
+from .detect import UNREAD, UNSUPPORTED, TradeTarget, detect_trade
 
 MAX_TOKENS = 5
 # Hermes fails a pre_tool_call callback CLOSED (blocks the tool) after plugins.hook_callback_timeout,
@@ -93,9 +93,13 @@ class Guard:
         return v
 
     def __call__(self, tool_name: str, args: dict) -> Optional[dict]:
-        targets = [t for t in detect_trade(tool_name, args or {}, self.cfg.default_chain) if t.token.lower() not in self.allow]
-        if not targets:
+        found = [t for t in detect_trade(tool_name, args or {}, self.cfg.default_chain) if t.token.lower() not in self.allow]
+        if not found:
             return None
+        # Parameters past the reading limit may name any token: like too many tokens, never waved through.
+        targets = [t for t in found if t.token != UNREAD]
+        unread = ("this call has more parameters than the guard reads, so it may name a token that was not checked"
+                  if len(targets) < len(found) else None)
 
         # One token may be listed on several chains (the default chain is always among them); results
         # combine PER TOKEN. The cap counts distinct tokens; more than that is never waved through.
@@ -147,6 +151,10 @@ class Guard:
                 "Do not retry it with another tool. To trade it anyway, add the address to the plugin's "
                 "allow_tokens setting.")}
 
+        if unread:
+            self._warn_once(unread)
+            if self.cfg.on_unchecked == "block":
+                return {"action": "block", "message": f"true402 swap guard blocked this trade: {unread}."}
         unchecked = next(((t, v) for t, v in results if v.level == "unchecked"), None)
         unchecked_why = None
         if unchecked:
@@ -167,6 +175,8 @@ class Guard:
             asks.append(f"true402 rated {t.token} on {t.chain} \"caution\"{_reasons(v)}.")
         if unchecked_why and self.cfg.on_unchecked == "ask":
             asks.append(unchecked_why)
+        if unread:
+            asks.append(f"{unread}.")
         if asks:
             # Hermes' approval gate: denial, timeout or an unattended run (cron, gateway) fails closed.
             return {"action": "approve", "message": " ".join(asks), "rule_key": "true402-swap-guard"}

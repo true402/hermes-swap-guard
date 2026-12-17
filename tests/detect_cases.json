@@ -720,5 +720,1875 @@
     "maybeSold": false
    }
   ]
+ },
+ {
+  "tool": "exec",
+  "params": {
+   "command": "bot buy --memo \" #tag\" 0x5555555555555555555555555555555555555555"
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "base",
+    "token": "0x5555555555555555555555555555555555555555",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "swap",
+  "params": {
+   "tokenOut": "0x1111111111111111111111111111111111111111",
+   "chain": "base-mainnet"
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "base",
+    "token": "0x1111111111111111111111111111111111111111",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "swap",
+  "params": {
+   "tokenOut": "0x1111111111111111111111111111111111111111",
+   "chain": "Base Mainnet"
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "base",
+    "token": "0x1111111111111111111111111111111111111111",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "swap",
+  "params": {
+   "tokenOut": "0x1111111111111111111111111111111111111111",
+   "chain": "BASE_MAINNET"
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "base",
+    "token": "0x1111111111111111111111111111111111111111",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "swap",
+  "params": {
+   "tokenOut": "0x1111111111111111111111111111111111111111",
+   "chain": "0x2105"
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "base",
+    "token": "0x1111111111111111111111111111111111111111",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "swap",
+  "params": {
+   "tokenOut": "0x1111111111111111111111111111111111111111",
+   "chain": 8453
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "base",
+    "token": "0x1111111111111111111111111111111111111111",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "swap",
+  "params": {
+   "tokenOut": "0x1111111111111111111111111111111111111111",
+   "chain": "eip155:8453"
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "base",
+    "token": "0x1111111111111111111111111111111111111111",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "swap",
+  "params": {
+   "tokenOut": "0x1111111111111111111111111111111111111111",
+   "chain": {
+    "id": 8453,
+    "name": "Base"
+   }
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "base",
+    "token": "0x1111111111111111111111111111111111111111",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "swap",
+  "params": {
+   "tokenOut": "0x1111111111111111111111111111111111111111",
+   "chain": "ethereum-mainnet"
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "ethereum",
+    "token": "0x1111111111111111111111111111111111111111",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "swap",
+  "params": {
+   "tokenOut": "0x1111111111111111111111111111111111111111",
+   "chain": "eth"
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "ethereum",
+    "token": "0x1111111111111111111111111111111111111111",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "swap",
+  "params": {
+   "tokenOut": "0x1111111111111111111111111111111111111111",
+   "chain": "eth-mainnet"
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "ethereum",
+    "token": "0x1111111111111111111111111111111111111111",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "swap",
+  "params": {
+   "tokenOut": "0x1111111111111111111111111111111111111111",
+   "chain": "mainnet"
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "ethereum",
+    "token": "0x1111111111111111111111111111111111111111",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "swap",
+  "params": {
+   "tokenOut": "0x1111111111111111111111111111111111111111",
+   "chain": "0x1"
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "ethereum",
+    "token": "0x1111111111111111111111111111111111111111",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "swap",
+  "params": {
+   "tokenOut": "0x1111111111111111111111111111111111111111",
+   "chain": "eip155:1"
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "ethereum",
+    "token": "0x1111111111111111111111111111111111111111",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "swap",
+  "params": {
+   "tokenOut": "0x1111111111111111111111111111111111111111",
+   "chain": "bsc-mainnet"
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "bsc",
+    "token": "0x1111111111111111111111111111111111111111",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "swap",
+  "params": {
+   "tokenOut": "0x1111111111111111111111111111111111111111",
+   "chain": "BNB Chain"
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "bsc",
+    "token": "0x1111111111111111111111111111111111111111",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "swap",
+  "params": {
+   "tokenOut": "0x1111111111111111111111111111111111111111",
+   "chain": "bnb-smart-chain"
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "bsc",
+    "token": "0x1111111111111111111111111111111111111111",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "swap",
+  "params": {
+   "tokenOut": "0x1111111111111111111111111111111111111111",
+   "chain": "Binance Smart Chain"
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "bsc",
+    "token": "0x1111111111111111111111111111111111111111",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "swap",
+  "params": {
+   "tokenOut": "0x1111111111111111111111111111111111111111",
+   "chain": "0x38"
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "bsc",
+    "token": "0x1111111111111111111111111111111111111111",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "swap",
+  "params": {
+   "tokenOut": "0x1111111111111111111111111111111111111111",
+   "chain": "eip155:56"
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "bsc",
+    "token": "0x1111111111111111111111111111111111111111",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "jupiter_swap",
+  "params": {
+   "outputMint": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
+   "network": "mainnet-beta"
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "solana",
+    "token": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "exec",
+  "params": {
+   "command": "jup swap --network \"mainnet-beta\" --output-mint 7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr"
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "solana",
+    "token": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "exec",
+  "params": {
+   "command": "swap 7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr --chain 'mainnet-beta'"
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "solana",
+    "token": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "jupiter_swap",
+  "params": {
+   "outputMint": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
+   "network": "solana-mainnet"
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "solana",
+    "token": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "exec",
+  "params": {
+   "command": "jup swap --network \"solana-mainnet\" --output-mint 7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr"
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "solana",
+    "token": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "exec",
+  "params": {
+   "command": "swap 7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr --chain 'solana-mainnet'"
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "solana",
+    "token": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "jupiter_swap",
+  "params": {
+   "outputMint": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
+   "network": "mainnet"
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "solana",
+    "token": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "exec",
+  "params": {
+   "command": "jup swap --network \"mainnet\" --output-mint 7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr"
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "solana",
+    "token": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "exec",
+  "params": {
+   "command": "swap 7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr --chain 'mainnet'"
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "solana",
+    "token": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "jupiter_swap",
+  "params": {
+   "outputMint": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
+   "network": "Solana Mainnet"
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "solana",
+    "token": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "exec",
+  "params": {
+   "command": "jup swap --network \"Solana Mainnet\" --output-mint 7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr"
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "solana",
+    "token": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "exec",
+  "params": {
+   "command": "swap 7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr --chain 'Solana Mainnet'"
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "solana",
+    "token": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "jupiter_swap",
+  "params": {
+   "outputMint": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
+   "network": "SOLANA_MAINNET"
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "solana",
+    "token": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "exec",
+  "params": {
+   "command": "jup swap --network \"SOLANA_MAINNET\" --output-mint 7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr"
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "solana",
+    "token": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "exec",
+  "params": {
+   "command": "swap 7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr --chain 'SOLANA_MAINNET'"
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "solana",
+    "token": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "jupiter_swap",
+  "params": {
+   "outputMint": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
+   "network": "solana-mainnet-beta"
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "solana",
+    "token": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "exec",
+  "params": {
+   "command": "jup swap --network \"solana-mainnet-beta\" --output-mint 7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr"
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "solana",
+    "token": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "exec",
+  "params": {
+   "command": "swap 7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr --chain 'solana-mainnet-beta'"
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "solana",
+    "token": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "jupiter_swap",
+  "params": {
+   "outputMint": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
+   "network": "Mainnet Beta"
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "solana",
+    "token": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "exec",
+  "params": {
+   "command": "jup swap --network \"Mainnet Beta\" --output-mint 7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr"
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "solana",
+    "token": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "exec",
+  "params": {
+   "command": "swap 7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr --chain 'Mainnet Beta'"
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "solana",
+    "token": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "jupiter_swap",
+  "params": {
+   "outputMint": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
+   "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp"
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "solana",
+    "token": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "exec",
+  "params": {
+   "command": "jup swap --network \"solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp\" --output-mint 7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr"
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "solana",
+    "token": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "exec",
+  "params": {
+   "command": "swap 7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr --chain 'solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp'"
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "solana",
+    "token": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "jupiter_swap",
+  "params": {
+   "outputMint": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
+   "network": "devnet"
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "unsupported",
+    "token": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "exec",
+  "params": {
+   "command": "swap 7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr --chain \"devnet\""
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "unsupported",
+    "token": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "exec",
+  "params": {
+   "command": "jup swap --output-mint 7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr --cluster \"devnet\""
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "solana",
+    "token": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
+    "maybeSold": false
+   },
+   {
+    "chain": "unsupported",
+    "token": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "jupiter_swap",
+  "params": {
+   "outputMint": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
+   "network": "solana-devnet"
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "unsupported",
+    "token": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "exec",
+  "params": {
+   "command": "swap 7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr --chain \"solana-devnet\""
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "unsupported",
+    "token": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "exec",
+  "params": {
+   "command": "jup swap --output-mint 7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr --cluster \"solana-devnet\""
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "solana",
+    "token": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
+    "maybeSold": false
+   },
+   {
+    "chain": "unsupported",
+    "token": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "jupiter_swap",
+  "params": {
+   "outputMint": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
+   "network": "Solana Devnet"
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "unsupported",
+    "token": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "exec",
+  "params": {
+   "command": "swap 7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr --chain \"Solana Devnet\""
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "unsupported",
+    "token": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "exec",
+  "params": {
+   "command": "jup swap --output-mint 7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr --cluster \"Solana Devnet\""
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "solana",
+    "token": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
+    "maybeSold": false
+   },
+   {
+    "chain": "unsupported",
+    "token": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "jupiter_swap",
+  "params": {
+   "outputMint": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
+   "network": "testnet"
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "unsupported",
+    "token": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "exec",
+  "params": {
+   "command": "swap 7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr --chain \"testnet\""
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "unsupported",
+    "token": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "exec",
+  "params": {
+   "command": "jup swap --output-mint 7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr --cluster \"testnet\""
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "solana",
+    "token": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
+    "maybeSold": false
+   },
+   {
+    "chain": "unsupported",
+    "token": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "jupiter_swap",
+  "params": {
+   "outputMint": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
+   "network": "sui"
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "unsupported",
+    "token": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "exec",
+  "params": {
+   "command": "swap 7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr --chain \"sui\""
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "unsupported",
+    "token": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "exec",
+  "params": {
+   "command": "jup swap --output-mint 7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr --cluster \"sui\""
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "solana",
+    "token": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
+    "maybeSold": false
+   },
+   {
+    "chain": "unsupported",
+    "token": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "jupiter_swap",
+  "params": {
+   "outputMint": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
+   "network": "whatever"
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "unsupported",
+    "token": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "exec",
+  "params": {
+   "command": "swap 7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr --chain \"whatever\""
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "unsupported",
+    "token": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "exec",
+  "params": {
+   "command": "jup swap --output-mint 7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr --cluster \"whatever\""
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "solana",
+    "token": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
+    "maybeSold": false
+   },
+   {
+    "chain": "unsupported",
+    "token": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "swap",
+  "params": {
+   "tokenOut": "0x1111111111111111111111111111111111111111",
+   "chain": "base-sepolia"
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "unsupported",
+    "token": "0x1111111111111111111111111111111111111111",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "swap",
+  "params": {
+   "tokenOut": "0x1111111111111111111111111111111111111111",
+   "chain": "Base Sepolia"
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "unsupported",
+    "token": "0x1111111111111111111111111111111111111111",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "swap",
+  "params": {
+   "tokenOut": "0x1111111111111111111111111111111111111111",
+   "chainId": 84532
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "unsupported",
+    "token": "0x1111111111111111111111111111111111111111",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "swap",
+  "params": {
+   "tokenOut": "0x1111111111111111111111111111111111111111",
+   "chainId": "0x14a34"
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "unsupported",
+    "token": "0x1111111111111111111111111111111111111111",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "swap",
+  "params": {
+   "tokenOut": "0x1111111111111111111111111111111111111111",
+   "chain": "base",
+   "network": "sepolia"
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "unsupported",
+    "token": "0x1111111111111111111111111111111111111111",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "swap",
+  "params": {
+   "tokenOut": "0x1111111111111111111111111111111111111111",
+   "chain": "base",
+   "chainId": 84532
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "unsupported",
+    "token": "0x1111111111111111111111111111111111111111",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "swap",
+  "params": {
+   "tokenOut": "0x1111111111111111111111111111111111111111",
+   "chain": "bsc-testnet"
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "unsupported",
+    "token": "0x1111111111111111111111111111111111111111",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "swap",
+  "params": {
+   "tokenOut": "0x1111111111111111111111111111111111111111",
+   "chain": "ethereum",
+   "network": "testnet"
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "unsupported",
+    "token": "0x1111111111111111111111111111111111111111",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "swap",
+  "params": {
+   "outputMint": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
+   "chain": "solana",
+   "network": "devnet"
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "unsupported",
+    "token": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "swap",
+  "params": {
+   "tokenOut": "0x1111111111111111111111111111111111111111",
+   "network": "mainnet",
+   "chain": "base"
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "base",
+    "token": "0x1111111111111111111111111111111111111111",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "swap",
+  "params": {
+   "tokenOut": "0x1111111111111111111111111111111111111111",
+   "network": "mainnet",
+   "chain": "arbitrum"
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "unsupported",
+    "token": "0x1111111111111111111111111111111111111111",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "exec",
+  "params": {
+   "command": "bot buy 0x1111111111111111111111111111111111111111 --chain-id 56"
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "bsc",
+    "token": "0x1111111111111111111111111111111111111111",
+    "maybeSold": false
+   },
+   {
+    "chain": "base",
+    "token": "0x1111111111111111111111111111111111111111",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "exec",
+  "params": {
+   "command": "bot buy 0x1111111111111111111111111111111111111111 --network mainnet --ref 7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr"
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "ethereum",
+    "token": "0x1111111111111111111111111111111111111111",
+    "maybeSold": false
+   },
+   {
+    "chain": "base",
+    "token": "0x1111111111111111111111111111111111111111",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "swap",
+  "params": {
+   "to": "0x9999999999999999999999999999999999999999",
+   "token": "0x5555555555555555555555555555555555555555"
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "base",
+    "token": "0x5555555555555555555555555555555555555555",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "swap",
+  "params": {
+   "to": "0x9999999999999999999999999999999999999999",
+   "data": "0x",
+   "params": {
+    "token": "0x5555555555555555555555555555555555555555"
+   }
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "base",
+    "token": "0x5555555555555555555555555555555555555555",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "swap",
+  "params": {
+   "to": "0x9999999999999999999999999999999999999999",
+   "contract": "0x5555555555555555555555555555555555555555"
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "base",
+    "token": "0x5555555555555555555555555555555555555555",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "swap",
+  "params": {
+   "to": "0x9999999999999999999999999999999999999999",
+   "args": {
+    "tokenOut": "0x5555555555555555555555555555555555555555"
+   }
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "base",
+    "token": "0x5555555555555555555555555555555555555555",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "swap",
+  "params": {
+   "from": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+   "to": "0x5555555555555555555555555555555555555555"
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "base",
+    "token": "0x5555555555555555555555555555555555555555",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "swap",
+  "params": {
+   "to": "0x9999999999999999999999999999999999999999",
+   "token": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+  },
+  "defaultChain": "base",
+  "expected": []
+ },
+ {
+  "tool": "swap",
+  "params": {
+   "to": "0x9999999999999999999999999999999999999999",
+   "address": "0x5555555555555555555555555555555555555555"
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "base",
+    "token": "0x5555555555555555555555555555555555555555",
+    "maybeSold": false
+   },
+   {
+    "chain": "base",
+    "token": "0x9999999999999999999999999999999999999999",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "swap",
+  "params": {
+   "tokenOut": "0x1111111111111111111111111111111111111111",
+   "buyToken": "0x5555555555555555555555555555555555555555"
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "base",
+    "token": "0x1111111111111111111111111111111111111111",
+    "maybeSold": false
+   },
+   {
+    "chain": "base",
+    "token": "0x5555555555555555555555555555555555555555",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "swap",
+  "params": {
+   "outputTokens": [
+    "0x1111111111111111111111111111111111111111",
+    "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+    "0x5555555555555555555555555555555555555555"
+   ]
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "base",
+    "token": "0x1111111111111111111111111111111111111111",
+    "maybeSold": false
+   },
+   {
+    "chain": "base",
+    "token": "0x5555555555555555555555555555555555555555",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "swap",
+  "params": {
+   "route": [
+    {
+     "tokenOut": "0x5555555555555555555555555555555555555555"
+    }
+   ]
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "base",
+    "token": "0x5555555555555555555555555555555555555555",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "swap",
+  "params": {
+   "params": {
+    "args": {
+     "order": {
+      "route": [
+       {
+        "tokenOut": {
+         "address": "0x5555555555555555555555555555555555555555",
+         "chainId": 56
+        }
+       }
+      ]
+     }
+    }
+   }
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "bsc",
+    "token": "0x5555555555555555555555555555555555555555",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "batch_buy",
+  "params": {
+   "orders": [
+    {
+     "token": "0x1111111111111111111111111111111111111111",
+     "chain": "ethereum"
+    },
+    {
+     "token": "0x5555555555555555555555555555555555555555",
+     "chain": "bsc"
+    }
+   ]
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "ethereum",
+    "token": "0x1111111111111111111111111111111111111111",
+    "maybeSold": false
+   },
+   {
+    "chain": "bsc",
+    "token": "0x5555555555555555555555555555555555555555",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "swap",
+  "params": {
+   "tokenOut": "0x5555555555555555555555555555555555555555",
+   "options": {
+    "chain": "bsc"
+   }
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "bsc",
+    "token": "0x5555555555555555555555555555555555555555",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "swap",
+  "params": {
+   "path": [
+    "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+    "0x4200000000000000000000000000000000000006",
+    "0x5555555555555555555555555555555555555555"
+   ]
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "base",
+    "token": "0x5555555555555555555555555555555555555555",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "swap",
+  "params": {
+   "from": {
+    "token": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+   },
+   "to": {
+    "token": "0x5555555555555555555555555555555555555555"
+   }
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "base",
+    "token": "0x5555555555555555555555555555555555555555",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "swap",
+  "params": {
+   "tokenIn": "0x5555555555555555555555555555555555555555",
+   "tokenOut": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+  },
+  "defaultChain": "base",
+  "expected": []
+ },
+ {
+  "tool": "swap",
+  "params": {
+   "tokenIn": {
+    "address": "0x5555555555555555555555555555555555555555"
+   },
+   "tokenOut": {
+    "address": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+   }
+  },
+  "defaultChain": "base",
+  "expected": []
+ },
+ {
+  "tool": "swap",
+  "params": {
+   "from": {
+    "token": "0x5555555555555555555555555555555555555555"
+   },
+   "to": {
+    "token": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+   }
+  },
+  "defaultChain": "base",
+  "expected": []
+ },
+ {
+  "tool": "swap",
+  "params": {
+   "fromToken": "0x5555555555555555555555555555555555555555",
+   "toToken": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+   "route": [
+    {
+     "tokenIn": "0x5555555555555555555555555555555555555555",
+     "tokenOut": "0x4200000000000000000000000000000000000006"
+    },
+    {
+     "tokenIn": "0x4200000000000000000000000000000000000006",
+     "tokenOut": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+    }
+   ]
+  },
+  "defaultChain": "base",
+  "expected": []
+ },
+ {
+  "tool": "swap",
+  "params": {
+   "action": {
+    "fromToken": {
+     "address": "0x5555555555555555555555555555555555555555"
+    },
+    "toToken": {
+     "address": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+    }
+   }
+  },
+  "defaultChain": "base",
+  "expected": []
+ },
+ {
+  "tool": "swap",
+  "params": {
+   "route": [
+    {
+     "hops": [
+      {
+       "inputToken": {
+        "address": "0x5555555555555555555555555555555555555555",
+        "pool": {
+         "address": "0x9999999999999999999999999999999999999999"
+        }
+       },
+       "outputToken": {
+        "address": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "defaultChain": "base",
+  "expected": []
+ },
+ {
+  "tool": "swap",
+  "params": {
+   "path": [
+    "0x5555555555555555555555555555555555555555",
+    "0x4200000000000000000000000000000000000006",
+    "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+   ]
+  },
+  "defaultChain": "base",
+  "expected": []
+ },
+ {
+  "tool": "swap",
+  "params": {
+   "sellToken": "0x5555555555555555555555555555555555555555",
+   "buyToken": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+   "approvals": [
+    {
+     "token": "0x5555555555555555555555555555555555555555",
+     "spender": "0x9999999999999999999999999999999999999999"
+    }
+   ]
+  },
+  "defaultChain": "base",
+  "expected": []
+ },
+ {
+  "tool": "swap",
+  "params": {
+   "side": "SELL",
+   "token": "0x5555555555555555555555555555555555555555"
+  },
+  "defaultChain": "base",
+  "expected": []
+ },
+ {
+  "tool": "swap",
+  "params": {
+   "orders": [
+    {
+     "side": "sell",
+     "token": "0x5555555555555555555555555555555555555555",
+     "quoteToken": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+    }
+   ]
+  },
+  "defaultChain": "base",
+  "expected": []
+ },
+ {
+  "tool": "swap",
+  "params": {
+   "tokenIn": "0x5555555555555555555555555555555555555555",
+   "token": "0x5555555555555555555555555555555555555555",
+   "tokenOut": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+  },
+  "defaultChain": "base",
+  "expected": []
+ },
+ {
+  "tool": "jupiter_swap",
+  "params": {
+   "route": [
+    {
+     "inputMint": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
+     "outputMint": "So11111111111111111111111111111111111111112"
+    }
+   ],
+   "network": "mainnet-beta"
+  },
+  "defaultChain": "base",
+  "expected": []
+ },
+ {
+  "tool": "exec",
+  "params": {
+   "command": "jup swap --network mainnet --input-mint 7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr --output-mint So11111111111111111111111111111111111111112"
+  },
+  "defaultChain": "base",
+  "expected": []
+ },
+ {
+  "tool": "swap",
+  "params": {
+   "token": "0x5555555555555555555555555555555555555555",
+   "tokenOut": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "base",
+    "token": "0x5555555555555555555555555555555555555555",
+    "maybeSold": true
+   }
+  ]
+ },
+ {
+  "tool": "swap",
+  "params": {
+   "tokenOut": "0x1111111111111111111111111111111111111111",
+   "route": [
+    {
+     "pool": {
+      "address": "0x9999999999999999999999999999999999999999"
+     }
+    }
+   ],
+   "user": {
+    "address": "0x8888888888888888888888888888888888888888"
+   }
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "base",
+    "token": "0x1111111111111111111111111111111111111111",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "swap",
+  "params": {
+   "symbol": "PEPE",
+   "pools": [
+    {
+     "address": "0x9999999999999999999999999999999999999999"
+    }
+   ],
+   "account": {
+    "address": "0x8888888888888888888888888888888888888888"
+   }
+  },
+  "defaultChain": "base",
+  "expected": []
+ },
+ {
+  "tool": "exec",
+  "params": {
+   "command": "jupiter_swap 0x1111111111111111111111111111111111111111"
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "base",
+    "token": "0x1111111111111111111111111111111111111111",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "exec",
+  "params": {
+   "command": "buy_token 0x1111111111111111111111111111111111111111"
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "base",
+    "token": "0x1111111111111111111111111111111111111111",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "exec",
+  "params": {
+   "command": "execute_buy_order 0x1111111111111111111111111111111111111111"
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "base",
+    "token": "0x1111111111111111111111111111111111111111",
+    "maybeSold": false
+   }
+  ]
+ },
+ {
+  "tool": "exec",
+  "params": {
+   "command": "SWAP_ROUTER=0x1111111111111111111111111111111111111111 cast call"
+  },
+  "defaultChain": "base",
+  "expected": []
+ },
+ {
+  "tool": "swap",
+  "params": {
+   "orders": [
+    {
+     "side": "sell",
+     "token": "0x5555555555555555555555555555555555555555"
+    },
+    {
+     "token": "0x5555555555555555555555555555555555555555"
+    }
+   ]
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "base",
+    "token": "0x5555555555555555555555555555555555555555",
+    "maybeSold": true
+   }
+  ]
+ },
+ {
+  "tool": "swap",
+  "params": {
+   "history": {
+    "tokenIn": "0x5555555555555555555555555555555555555555"
+   },
+   "token": "0x5555555555555555555555555555555555555555"
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "base",
+    "token": "0x5555555555555555555555555555555555555555",
+    "maybeSold": true
+   }
+  ]
+ },
+ {
+  "tool": "swap",
+  "params": {
+   "orders": [
+    {
+     "token": "0x5555555555555555555555555555555555555555"
+    },
+    {
+     "tokenOut": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+    }
+   ]
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "base",
+    "token": "0x5555555555555555555555555555555555555555",
+    "maybeSold": true
+   }
+  ]
+ },
+ {
+  "tool": "swap",
+  "params": {
+   "sellToken": "0x5555555555555555555555555555555555555555",
+   "buyToken": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+   "approvals": [
+    {
+     "token": "0x5555555555555555555555555555555555555555"
+    }
+   ]
+  },
+  "defaultChain": "base",
+  "expected": []
+ },
+ {
+  "tool": "swap",
+  "params": {
+   "deep": {
+    "deep": {
+     "deep": {
+      "deep": {
+       "deep": {
+        "deep": {
+         "deep": {
+          "deep": {
+           "deep": {
+            "deep": {
+             "deep": {
+              "deep": {
+               "deep": {
+                "deep": {
+                 "deep": {
+                  "deep": {
+                   "deep": {
+                    "deep": {
+                     "deep": {
+                      "deep": {
+                       "deep": {
+                        "deep": {
+                         "deep": {
+                          "deep": {
+                           "deep": {
+                            "deep": {
+                             "deep": {
+                              "deep": {
+                               "deep": {
+                                "deep": {
+                                 "deep": {
+                                  "deep": {
+                                   "deep": {
+                                    "deep": {
+                                     "deep": {
+                                      "deep": {
+                                       "deep": {
+                                        "deep": {
+                                         "deep": {
+                                          "deep": {
+                                           "tokenOut": "0x5555555555555555555555555555555555555555"
+                                          }
+                                         }
+                                        }
+                                       }
+                                      }
+                                     }
+                                    }
+                                   }
+                                  }
+                                 }
+                                }
+                               }
+                              }
+                             }
+                            }
+                           }
+                          }
+                         }
+                        }
+                       }
+                      }
+                     }
+                    }
+                   }
+                  }
+                 }
+                }
+               }
+              }
+             }
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "defaultChain": "base",
+  "expected": [
+   {
+    "chain": "unsupported",
+    "token": "unread parameters",
+    "maybeSold": false
+   }
+  ]
  }
 ]

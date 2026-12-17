@@ -47,3 +47,10 @@ def test_without_the_dedicated_key_only_free_checks_run(monkeypatch, tmp_path):
 def test_bad_settings_fall_back_to_safe_defaults():
     g, c = plugin.read_config({"on_unchecked": "yolo", "max_amount_usd": -1, "max_paid_checks_per_day": True, "default_chain": "arbitrum"})
     assert (g.on_unchecked, g.default_chain, c.max_amount_usd, c.max_paid_checks_per_day) == ("allow", "base", 0.02, 50)
+
+
+def test_a_limit_of_zero_is_kept_it_means_never_pay():
+    _, c = plugin.read_config({"max_amount_usd": 0, "max_paid_checks_per_day": 0})
+    assert (c.max_amount_usd, c.max_paid_checks_per_day) == (0.0, 0)
+    _, c = plugin.read_config({"max_amount_usd": False, "max_paid_checks_per_day": "0"})
+    assert (c.max_amount_usd, c.max_paid_checks_per_day) == (0.02, 50)

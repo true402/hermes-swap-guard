@@ -118,3 +118,13 @@ def test_parallel_paid_checks_never_exceed_the_daily_limit(monkeypatch, tmp_path
     for t in threads: t.join()
     assert len(paid) == 3 and len(errors) == 7
     assert all("daily limit" in e for e in errors)
+
+
+@pytest.mark.parametrize("limit", [{"max_paid_checks_per_day": 0}, {"max_amount_usd": 0.0}])
+def test_a_limit_of_zero_means_never_pay(monkeypatch, limit):
+    monkeypatch.setattr(chk.requests, "post", lambda *a, **k: Resp(402))
+    monkeypatch.setattr(chk, "pay_stall", lambda *a, **k: pytest.fail("must not pay"))
+    store = MemorySpendStore()
+    with pytest.raises(RuntimeError, match="paid checks are turned off"):
+        create_checker(CheckConfig(payer_private_key=KEY, **limit), store)(TradeTarget("base", ADDR))
+    assert store.read()["count"] == 0
